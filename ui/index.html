@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'self'">
+  <title>mpm-frontier | 15-Bit Integer VDI Telemetry Inspector</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar">
+      <div class="brand">
+        <h1>mpm-frontier</h1>
+        <p class="subtitle">MP/M I/II/86 + Pascal/MT+ + PL/I Subset G | 15-Bit Integer VDI (0..32767 NDC)</p>
+      </div>
+      <div class="controls">
+        <label class="ctrl-label" for="theme-select">Display</label>
+        <select id="theme-select" class="ctrl-select">
+          <option value="gem3">Obsidian / Blue / Pink</option>
+          <option value="sm124">SM124 Monochrome</option>
+          <option value="phosphor">Vector Phosphor</option>
+        </select>
+        <label class="ctrl-file">
+          Load VDI JSON
+          <input id="vdi-file-input" type="file" accept="application/json">
+        </label>
+      </div>
+    </header>
+
+    <section class="stage-wrap">
+      <canvas id="vdi-canvas" width="1152" height="648" aria-label="15-bit integer GSX/GEM VDI telemetry canvas"></canvas>
+    </section>
+
+    <footer class="meta-bar">
+      <span id="meta-status">Ready: default embedded verification frame loaded</span>
+      <span id="meta-hash">SHA-384: local</span>
+    </footer>
+  </main>
+
+  <script src="vdi_canvas.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
